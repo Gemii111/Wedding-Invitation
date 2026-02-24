@@ -9,19 +9,19 @@ const WEDDING_DATE = new Date('2025-06-15T18:00:00');
 // Sample data
 const MEMORIES = [
   { id: 1, src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600', alt: 'Wedding Moment 1' },
-  { id: 2, src: 'https://images.unsplash.com/photo-1511285560982-1356c11d4606?w=600', alt: 'Couple Photo 1' },
+  { id: 2, src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600', alt: 'Couple Photo 1' },
   { id: 3, src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600', alt: 'Wedding Moment 2' },
   { id: 4, src: 'https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?w=600', alt: 'Couple Photo 2' },
   { id: 5, src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=600', alt: 'Wedding Moment 3' },
-  { id: 6, src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600', alt: 'Couple Photo 3' },
+  { id: 6, src: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=600', alt: 'Couple Photo 3' },
 ];
 
 const DATE_TIMELINE = [
-  { date: 'June 2020', title: 'First Message', description: 'The conversation that started it all' },
-  { date: 'August 2020', title: 'First Meet', description: 'When we first met in person' },
-  { date: 'September 2020', title: 'First Date', description: 'Our official first date' },
-  { date: 'December 2020', title: 'First I Love You', description: 'When we both knew' },
-  { date: 'June 2025', title: 'The Proposal', description: 'The beginning of forever' },
+  { date: 'June 2020', title: 'First Message', description: 'The conversation that started it all', image: 'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=300' },
+  { date: 'August 2020', title: 'First Meet', description: 'When we first met in person', image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=300' },
+  { date: 'September 2020', title: 'First Date', description: 'Our official first date', image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=300' },
+  { date: 'December 2020', title: 'First I Love You', description: 'When we both knew', image: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=300' },
+  { date: 'June 2025', title: 'The Proposal', description: 'The beginning of forever', image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=300' },
 ];
 
 const INITIAL_MESSAGES = [
@@ -283,7 +283,7 @@ function FirstDateTimeline() {
                     className="polaroid w-48 mx-auto"
                   >
                     <img 
-                      src={`https://images.unsplash.com/photo-${1519741497674 + index * 1000}-611481863552?w=300`}
+                      src={item.image}
                       alt={item.title}
                       className="w-full h-32 object-cover"
                     />
@@ -440,7 +440,7 @@ function KatbKetab() {
               In the presence of our loved ones
             </p>
             <h3 className="font-playfair text-3xl text-primary">
-              The Nikkah Ceremony
+              عقد القران (مراسم الزواج)
             </h3>
             <p className="font-cormorant text-xl text-text-secondary">
               Will be held on
@@ -534,7 +534,7 @@ function WeddingDay() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h3 className="font-playfair text-2xl text-primary mb-6">RSVP</h3>
+            <h3 className="font-playfair text-2xl text-primary mb-6">تأكيد الحضور</h3>
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -542,13 +542,13 @@ function WeddingDay() {
                 className="bg-green-50 p-8 rounded-xl text-center"
               >
                 <span className="text-4xl">✅</span>
-                <p className="font-cormorant text-xl mt-4">Thank you for your response!</p>
+                <p className="font-cormorant text-xl mt-4">شكراً لتأكيدك! ننتظركم</p>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <input
                   type="text"
-                  placeholder="Your Name"
+                  placeholder="الاسم"
                   required
                   value={rsvpForm.name}
                   onChange={e => setRsvpForm({ ...rsvpForm, name: e.target.value })}
@@ -559,20 +559,20 @@ function WeddingDay() {
                   onChange={e => setRsvpForm({ ...rsvpForm, attendance: e.target.value })}
                   className="w-full p-4 border border-gray-200 rounded-xl font-cormorant focus:outline-none focus:border-secondary"
                 >
-                  <option value="yes">Joyfully Accepts</option>
-                  <option value="no">Regretfully Declines</option>
+                  <option value="yes">سأحضر بفرح</option>
+                  <option value="no">مع الأسف لن أستطيع الحضور</option>
                 </select>
                 <select
                   value={rsvpForm.meals}
                   onChange={e => setRsvpForm({ ...rsvpForm, meals: e.target.value })}
                   className="w-full p-4 border border-gray-200 rounded-xl font-cormorant focus:outline-none focus:border-secondary"
                 >
-                  <option value="chicken">Chicken</option>
-                  <option value="beef">Beef</option>
-                  <option value="vegetarian">Vegetarian</option>
+                  <option value="chicken">دجاج</option>
+                  <option value="beef">لحم</option>
+                  <option value="vegetarian">نباتي</option>
                 </select>
                 <textarea
-                  placeholder="Your Message (Optional)"
+                  placeholder="رسالتك (اختياري)"
                   rows={3}
                   value={rsvpForm.message}
                   onChange={e => setRsvpForm({ ...rsvpForm, message: e.target.value })}
@@ -582,7 +582,7 @@ function WeddingDay() {
                   type="submit"
                   className="w-full bg-secondary text-white py-4 rounded-xl font-playfair hover:bg-gold-dark transition-colors"
                 >
-                  Send RSVP
+                  إرسال التأكيد
                 </button>
               </form>
             )}
