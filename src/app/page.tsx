@@ -38,6 +38,75 @@ const INITIAL_WISHES = [
 ];
 
 // Components
+function WelcomePage({ onEnter }: { onEnter: () => void }) {
+  return (
+    <motion.section
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-primary to-primary/95"
+    >
+      {/* Subtle overlay */}
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage: `url(https://images.unsplash.com/photo-1519741497674-611481863552?w=1920)`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+      <div className="absolute inset-0 bg-primary/60" />
+
+      <div className="relative z-10 text-center text-white px-6">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="font-great text-3xl md:text-4xl text-secondary mb-4"
+        >
+          You&apos;re Invited
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="font-playfair text-2xl md:text-3xl text-accent/90 mb-2"
+        >
+          أنتم مدعوون
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="font-playfair text-4xl md:text-5xl font-semibold mb-12"
+        >
+          Sarah & Ahmed
+        </motion.p>
+
+        <motion.button
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={onEnter}
+          className="font-playfair text-lg px-10 py-4 rounded-full border-2 border-secondary text-secondary hover:bg-secondary hover:text-primary transition-colors"
+        >
+          افتح الدعوة
+        </motion.button>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 1.1 }}
+          className="mt-4 text-white/70 font-cormorant text-sm"
+        >
+          Open invitation
+        </motion.p>
+      </div>
+    </motion.section>
+  );
+}
+
 function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 500], [0, 150]);
@@ -822,6 +891,7 @@ function Navigation() {
 }
 
 export default function Home() {
+  const [hasEntered, setHasEntered] = useState(false);
   const [fireConfetti, setFireConfetti] = useState(false);
 
   const triggerConfetti = () => {
@@ -830,9 +900,16 @@ export default function Home() {
 
   return (
     <main className="bg-background">
-      <Navigation />
-      
-      <div id="hero">
+      <AnimatePresence mode="wait">
+        {!hasEntered && (
+          <WelcomePage key="welcome" onEnter={() => setHasEntered(true)} />
+        )}
+      </AnimatePresence>
+
+      {hasEntered && (
+        <>
+          <Navigation />
+          <div id="hero">
         <Hero />
       </div>
       
@@ -867,6 +944,8 @@ export default function Home() {
       <div id="ending">
         <FinalEnding onConfetti={triggerConfetti} />
       </div>
+        </>
+      )}
 
       {fireConfetti && typeof window !== 'undefined' && (
         <script dangerouslySetInnerHTML={{
