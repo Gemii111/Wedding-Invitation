@@ -37,6 +37,8 @@ const INITIAL_WISHES = [
   { id: 3, name: 'Fatima', message: 'So excited for your special day! 💕', date: '2025-01-13' },
 ];
 
+const LOVESTORY_LINK = 'https://www.tiktok.com/@luvonline?_r=1&_t=ZS-94C5EfPbqGT';
+
 // Components
 function WelcomePage({ onEnter }: { onEnter: () => void }) {
   return (
@@ -775,7 +777,51 @@ function GuestWishes() {
             </motion.div>
           ))}
         </div>
+
+        {/* Viral CTA - عجبك التجربة */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center"
+        >
+          <p className="font-cormorant text-text-secondary mb-2">عجبك التجربة؟</p>
+          <a
+            href={LOVESTORY_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-playfair text-secondary hover:text-rose-gold transition-colors"
+          >
+            Made with LoveStory ❤️
+            <span className="text-primary font-cormorant">— اعمل دعوتك</span>
+          </a>
+        </motion.div>
       </div>
+    </section>
+  );
+}
+
+function MadeWithLoveStory() {
+  return (
+    <section className="py-12 bg-primary border-t border-white/10">
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="max-w-2xl mx-auto px-4 text-center"
+      >
+        <p className="font-great text-2xl md:text-3xl text-secondary mb-2">Made with LoveStory ❤️</p>
+        <a
+          href={LOVESTORY_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block font-playfair text-accent hover:text-secondary transition-colors border border-accent/50 hover:border-secondary px-6 py-2 rounded-full mt-2"
+        >
+          Create yours — اعمل دعوتك
+        </a>
+      </motion.div>
     </section>
   );
 }
@@ -944,6 +990,8 @@ export default function Home() {
       <div id="ending">
         <FinalEnding onConfetti={triggerConfetti} />
       </div>
+
+      <MadeWithLoveStory />
         </>
       )}
 
